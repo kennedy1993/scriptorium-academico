@@ -29,7 +29,7 @@ const DEFAULT_MODELS: Record<ProviderType, { model: string; embed: string; url: 
     url: "http://host.docker.internal:11434",
   },
   OPENAI_COMPATIBLE: {
-    model: "llama-3.1-8b-instant",
+    model: "llama-3.3-70b-versatile",
     embed: "",
     url: "https://api.groq.com/openai/v1",
   },
@@ -39,7 +39,7 @@ export function AIProvidersPage() {
   const queryClient = useQueryClient();
 
   const [providerType, setProviderType] = useState<ProviderType>("OPENAI_COMPATIBLE");
-  const [name, setName] = useState("Groq (Llama 3.1 8B Instant)");
+  const [name, setName] = useState("Groq (Llama 3.3 70B)");
   const [modelName, setModelName] = useState(DEFAULT_MODELS.OPENAI_COMPATIBLE.model);
   const [embeddingModel, setEmbeddingModel] = useState(DEFAULT_MODELS.OPENAI_COMPATIBLE.embed);
   const [baseUrl, setBaseUrl] = useState(DEFAULT_MODELS.OPENAI_COMPATIBLE.url);
