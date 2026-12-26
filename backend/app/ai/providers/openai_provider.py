@@ -43,8 +43,19 @@ class OpenAIProvider(LLMProvider):
                 json=payload,
             )
             if response.status_code >= 400:
+                detail = ""
+                try:
+                    err_body = response.json()
+                    if isinstance(err_body, dict):
+                        err_obj = err_body.get("error")
+                        if isinstance(err_obj, dict) and err_obj.get("message"):
+                            detail = f": {err_obj['message']}"
+                        elif err_body.get("message"):
+                            detail = f": {err_body['message']}"
+                except Exception:
+                    pass
                 raise BadRequestError(
-                    f"Erro ao consultar provedor {self.provider_type} (HTTP {response.status_code})."
+                    f"Erro ao consultar provedor {self.provider_type} (HTTP {response.status_code}){detail}."
                 )
             data = response.json()
 
