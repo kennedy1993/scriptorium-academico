@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 215 55% 24%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 25% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 24% 94%;
+    --muted-foreground: 215 16% 45%;
+    --accent: 214 32% 91%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 20% 88%;
+    --input: 214 20% 86%;
+    --ring: 215 55% 24%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+.academic-editor .ProseMirror {
+  min-height: 460px;
+  outline: none;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.03rem;
+  line-height: 1.8;
+  color: hsl(var(--foreground));
+}
+
+.academic-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+  height: 0;
+  font-style: italic;
+}
+
+.academic-editor .ProseMirror h1 {
+  font-family: "Inter", sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.academic-editor .ProseMirror h2 {
+  font-family: "Inter", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 1.1rem 0 0.4rem;
+}
+
+.academic-editor .ProseMirror h3 {
+  font-family: "Inter", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0.9rem 0 0.35rem;
+}
+
+.academic-editor .ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.academic-editor .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.academic-editor .ProseMirror blockquote {
+  border-left: 3px solid hsl(var(--primary));
+  padding-left: 1rem;
+  margin: 0.9rem 0;
+  color: hsl(var(--muted-foreground));
+  font-style: italic;
+}
+
+.academic-editor .ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.academic-editor .ProseMirror th,
+.academic-editor .ProseMirror td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.academic-editor .ProseMirror th {
+  background-color: hsl(var(--secondary));
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
