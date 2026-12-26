@@ -89,7 +89,7 @@ az postgres flexible-server parameter set \
 az postgres flexible-server db create \
   --resource-group "$RESOURCE_GROUP" \
   --server-name "$PG_SERVER" \
-  --database-name scriptorium_db \
+  --name scriptorium_db \
   --output none
 
 PG_HOST="${PG_SERVER}.postgres.database.azure.com"
