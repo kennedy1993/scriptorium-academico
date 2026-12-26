@@ -1,6 +1,5 @@
 import re
 import uuid
-from pathlib import Path
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -291,12 +290,12 @@ class BibliographyAndExportService:
 
     async def get_export_file(
         self, project_id: uuid.UUID, export_id: uuid.UUID
-    ) -> tuple[Path, ExportedDocument]:
+    ) -> tuple[bytes, ExportedDocument]:
         record = await self.export_repo.get_in_project(export_id, project_id)
         if record is None or not record.storage_key:
             raise NotFoundError("Arquivo exportado nao encontrado.")
-        path = self.storage.resolve_path(record.storage_key)
-        return path, record
+        content = self.storage.read_bytes(record.storage_key)
+        return content, record
 
     async def delete_export(self, project_id: uuid.UUID, export_id: uuid.UUID) -> None:
         record = await self.export_repo.get_in_project(export_id, project_id)

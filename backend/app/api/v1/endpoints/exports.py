@@ -1,8 +1,8 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, status
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi import APIRouter, Depends, Query, Response, status
+from fastapi.responses import PlainTextResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_authorized_project, get_current_user
@@ -125,16 +125,16 @@ async def download_export(
     export_id: uuid.UUID,
     project: Annotated[AcademicProject, Depends(get_authorized_project)],
     db: Annotated[AsyncSession, Depends(get_db_session)],
-) -> FileResponse:
+) -> Response:
     service = BibliographyAndExportService(db)
-    path, record = await service.get_export_file(project.id, export_id)
+    content, record = await service.get_export_file(project.id, export_id)
     media = (
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         if record.export_format == "DOCX"
         else "application/pdf"
     )
-    return FileResponse(
-        path=path,
+    return Response(
+        content=content,
         media_type=media,
         headers={"Content-Disposition": f'attachment; filename="{record.filename}"'},
     )

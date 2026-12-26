@@ -16,6 +16,30 @@ import {
 import { authService } from "@/services/authService";
 import type { AuthResponse, User } from "@/types/auth";
 
+// Sinalizador nao-sensivel apenas para evitar chamadas /auth/refresh (401)
+// quando o visitante ainda nao iniciou sessao. O token real fica somente em cookie HttpOnly.
+const SESSION_HINT_KEY = "scriptorium_has_session";
+
+function hasSessionHint(): boolean {
+  try {
+    return window.localStorage.getItem(SESSION_HINT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function setSessionHint(active: boolean): void {
+  try {
+    if (active) {
+      window.localStorage.setItem(SESSION_HINT_KEY, "1");
+    } else {
+      window.localStorage.removeItem(SESSION_HINT_KEY);
+    }
+  } catch {
+    // ignora ambientes com storage restrito
+  }
+}
+
 interface AuthContextValue {
   user: User | null;
   isAuthenticated: boolean;
@@ -30,9 +54,10 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [isInitializing, setIsInitializing] = useState(true);
+  const [isInitializing, setIsInitializing] = useState(() => hasSessionHint());
 
   const clearLocalAuth = useCallback(() => {
+    setSessionHint(false);
     setAccessToken(null);
     setUser(null);
     queryClient.clear();
@@ -40,13 +65,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     registerAuthFailureHandler(clearLocalAuth);
+    if (!hasSessionHint()) {
+      setIsInitializing(false);
+      return;
+    }
+
     let mounted = true;
     (async () => {
       const refreshed = await refreshSessionRequest();
-      if (mounted && refreshed) {
-        setUser(refreshed.user);
-      }
       if (mounted) {
+        if (refreshed) {
+          setUser(refreshed.user);
+        } else {
+          setSessionHint(false);
+        }
         setIsInitializing(false);
       }
     })();
@@ -56,6 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [clearLocalAuth]);
 
   const setSession = useCallback((auth: AuthResponse) => {
+    setSessionHint(true);
     setAccessToken(auth.token.access_token);
     setUser(auth.user);
   }, []);

@@ -253,12 +253,12 @@ class DocumentService:
 
     async def get_file_for_download(
         self, project_id: uuid.UUID, document_id: uuid.UUID
-    ) -> tuple[Path, AcademicDocument]:
+    ) -> tuple[bytes, AcademicDocument]:
         doc = await self.repo.get_in_project(document_id, project_id)
         if doc is None:
             raise NotFoundError("Documento nao encontrado neste projeto.")
-        file_path = self.storage.resolve_path(doc.storage_key)
-        return file_path, doc
+        content = self.storage.read_bytes(doc.storage_key)
+        return content, doc
 
     async def create_reference_from_document(
         self,

@@ -8,6 +8,7 @@ Plataforma SaaS completa para planejamento, organização, redação estruturada
 - [02 — Arquitetura do Banco de Dados e Modelo ER (23+ entidades)](docs/02-modelo-dados-er.md)
 - [03 — Segurança, Riscos Técnicos, Plano por Fases e Backlog](docs/03-seguranca-riscos-roadmap.md)
 - [04 — Guia de Produção, Auditoria de Segurança e Operação](docs/04-guia-producao-e-auditoria.md)
+- [05 — Guia de Deploy no Microsoft Azure (Azure for Students)](docs/05-deploy-azure-estudante.md)
 
 ## Stack Tecnológica
 

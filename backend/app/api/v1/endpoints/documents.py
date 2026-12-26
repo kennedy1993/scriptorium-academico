@@ -1,8 +1,7 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, Form, Query, UploadFile, status
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_authorized_project, get_current_user
@@ -109,12 +108,12 @@ async def download_document_file(
     project: Annotated[AcademicProject, Depends(get_authorized_project)],
     db: Annotated[AsyncSession, Depends(get_db_session)],
     inline: Annotated[bool, Query()] = False,
-) -> FileResponse:
+) -> Response:
     service = DocumentService(db)
-    file_path, doc = await service.get_file_for_download(project.id, document_id)
+    content, doc = await service.get_file_for_download(project.id, document_id)
     disposition = "inline" if inline else "attachment"
-    return FileResponse(
-        path=file_path,
+    return Response(
+        content=content,
         media_type=doc.mime_type,
         headers={
             "Content-Disposition": f'{disposition}; filename="{doc.original_filename}"',

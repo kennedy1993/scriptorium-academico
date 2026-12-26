@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     database_url: str = Field(
         default="postgresql+asyncpg://scriptorium:scriptorium_dev_password@localhost:5433/scriptorium_db"
     )
+    db_ssl_require: bool = False
     db_echo: bool = False
     db_pool_size: int = 10
     db_max_overflow: int = 20
@@ -42,7 +43,10 @@ class Settings(BaseSettings):
     rate_limit_auth_per_minute: int = 20
     rate_limit_default_per_minute: int = 120
 
+    storage_backend: Literal["local", "azure_blob"] = "local"
     storage_dir: str = "./storage"
+    azure_storage_connection_string: str = ""
+    azure_storage_container: str = "scriptorium-files"
     max_upload_size_mb: int = 50
 
     smtp_host: str = ""
