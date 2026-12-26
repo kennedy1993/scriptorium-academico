@@ -29,20 +29,20 @@ const DEFAULT_MODELS: Record<ProviderType, { model: string; embed: string; url: 
     url: "http://host.docker.internal:11434",
   },
   OPENAI_COMPATIBLE: {
-    model: "meta-llama/llama-3.1-8b-instruct",
+    model: "llama-3.1-8b-instant",
     embed: "",
-    url: "https://openrouter.ai/api/v1",
+    url: "https://api.groq.com/openai/v1",
   },
 };
 
 export function AIProvidersPage() {
   const queryClient = useQueryClient();
 
-  const [providerType, setProviderType] = useState<ProviderType>("OLLAMA");
-  const [name, setName] = useState("Ollama Local");
-  const [modelName, setModelName] = useState(DEFAULT_MODELS.OLLAMA.model);
-  const [embeddingModel, setEmbeddingModel] = useState(DEFAULT_MODELS.OLLAMA.embed);
-  const [baseUrl, setBaseUrl] = useState(DEFAULT_MODELS.OLLAMA.url);
+  const [providerType, setProviderType] = useState<ProviderType>("OPENAI_COMPATIBLE");
+  const [name, setName] = useState("Groq (Llama 3.1 8B Instant)");
+  const [modelName, setModelName] = useState(DEFAULT_MODELS.OPENAI_COMPATIBLE.model);
+  const [embeddingModel, setEmbeddingModel] = useState(DEFAULT_MODELS.OPENAI_COMPATIBLE.embed);
+  const [baseUrl, setBaseUrl] = useState(DEFAULT_MODELS.OPENAI_COMPATIBLE.url);
   const [apiKey, setApiKey] = useState("");
   const [isDefault, setIsDefault] = useState(true);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(
