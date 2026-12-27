@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Guia de Uso — Scriptorium | Plataforma Inteligente de Produção Acadêmica</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.55;
+      font-size: 10.5pt;
+      margin: 0;
+      padding: 0;
+    }
+    .cover {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #ffffff;
+      padding: 28px 30px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+    .cover .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      font-size: 8.5pt;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .cover h1 {
+      margin: 0 0 6px 0;
+      font-size: 22pt;
+      letter-spacing: -0.02em;
+    }
+    .cover p {
+      margin: 0 0 14px 0;
+      color: #cbd5e1;
+      font-size: 10.5pt;
+    }
+    .access-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 10pt;
+    }
+    .access-box strong { color: #ffffff; }
+    .access-box a { color: #7dd3fc; text-decoration: none; font-weight: 600; }
+
+    h2 {
+      font-size: 13pt;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 5px;
+      margin: 20px 0 10px 0;
+      page-break-after: avoid;
+    }
+    .step-num {
+      display: inline-block;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 9pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    p { margin: 6px 0 10px 0; }
+    ul, ol { margin: 6px 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.2pt;
+    }
+    .callout {
+      background: #f8fafc;
+      border-left: 4px solid #0284c7;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0 14px 0;
+      font-size: 9.8pt;
+      page-break-inside: avoid;
+    }
+    .callout.warn {
+      background: #fffbeb;
+      border-left-color: #d97706;
+    }
+    .callout.green {
+      background: #f0fdf4;
+      border-left-color: #16a34a;
+    }
+    .modes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0 14px 0;
+      page-break-inside: avoid;
+    }
+    .mode-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #ffffff;
+      font-size: 9.2pt;
+    }
+    .mode-card strong {
+      display: block;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+    .footer {
+      margin-top: 22px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 8.8pt;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <div class="badge">Guia Oficial do Pesquisador</div>
+    <h1>Scriptorium</h1>
+    <p>Plataforma Inteligente de Produção Acadêmica — Passo a passo completo para organizar pesquisas, fichamentos, referências e escrita científica com apoio responsável de Inteligência Artificial.</p>
+    <div class="access-box">
+      <strong>Link de acesso ao sistema:</strong>
+      <a href="https://stscriptoriumprof2026.z15.web.core.windows.net">https://stscriptoriumprof2026.z15.web.core.windows.net</a>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <strong>Princípio Fundamental:</strong> O Scriptorium não é um gerador automático de textos. A Inteligência Artificial atua como assistente de leitura, revisão e organização, <strong>sem inventar referências ou páginas</strong>, e nenhuma sugestão é inserida no seu trabalho sem a sua revisão e aprovação explícita.
+  </div>
+
+  <h2><span class="step-num">Passo 1</span> Criar sua Conta Privada</h2>
+  <ol>
+    <li>Acesse <code>https://stscriptoriumprof2026.z15.web.core.windows.net</code> pelo navegador (computador ou celular).</li>
+    <li>Clique em <strong>Criar conta</strong>, informe seu nome, e-mail e crie uma senha segura.</li>
+    <li>Faça login. Todo o seu ambiente (projetos, PDFs, fichamentos, conversas com IA e chaves de API) é <strong>100% isolado e privado</strong> — outros usuários não têm acesso ao seu conteúdo.</li>
+  </ol>
+  <div class="callout">
+    <strong>Dica:</strong> Como o servidor entra em modo econômico quando fica ocioso, o primeiro acesso após um período parado pode levar cerca de <strong>5 a 10 segundos</strong> para responder. Depois disso, a navegação é instantânea.
+  </div>
+
+  <h2><span class="step-num">Passo 2</span> Configurar a Inteligência Artificial (Gratuita via Groq)</h2>
+  <p>Para ativar o Assistente de IA e os Fichamentos Inteligentes, configure uma chave gratuita da <strong>Groq</strong> (não exige cartão de crédito):</p>
+  <ol>
+    <li>Acesse <code>https://console.groq.com/keys</code> e faça login com sua conta Google ou GitHub.</li>
+    <li>Clique em <strong>Create API Key</strong>, dê um nome (ex.: <code>Scriptorium</code>) e copie a chave gerada (começa com <code>gsk_...</code>).</li>
+    <li>No Scriptorium, abra <strong>Provedores de IA</strong> no menu lateral esquerdo e preencha:</li>
+  </ol>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Campo</th>
+        <th>Valor para preencher</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Provedor</strong></td><td><code>API Compatível com OpenAI</code></td></tr>
+      <tr><td><strong>Nome de exibição</strong></td><td><code>Groq (GPT-OSS 120B)</code></td></tr>
+      <tr><td><strong>Modelo principal (Chat)</strong></td><td><code>openai/gpt-oss-120b</code> <em>(ou <code>qwen/qwen3.8-27b</code>)</em></td></tr>
+      <tr><td><strong>Base URL (Ollama / Compatível)</strong></td><td><code>https://api.groq.com/openai/v1</code></td></tr>
+      <tr><td><strong>Chave de API</strong></td><td>Cole a chave <code>gsk_...</code> copiada da Groq <em>(armazenada cifrada)</em></td></tr>
+      <tr><td><strong>Provedor padrão</strong></td><td>Marque <strong>Definir como provedor padrão da conta</strong></td></tr>
+    </tbody>
+  </table>
+  <p>Clique em <strong>+ Salvar provedor</strong> e depois em <strong>Testar conexão</strong>. Quando aparecer a barra verde <em>"Conexão bem-sucedida"</em>, a IA está pronta!</p>
+  <div class="callout warn">
+    <strong>Alternativa gratuita:</strong> Você também pode usar o <strong>Google Gemini</strong> gerando uma chave gratuita em <code>https://aistudio.google.com/apikey</code> e selecionando <code>Google Gemini</code> (modelo <code>gemini-2.0-flash</code>).
+  </div>
+
+  <h2><span class="step-num">Passo 3</span> Criar um Projeto Acadêmico</h2>
+  <ol>
+    <li>No menu lateral, clique em <strong>Projetos Acadêmicos</strong> → <strong>Novo Projeto</strong>.</li>
+    <li>Preencha título, tema, área do conhecimento, tipo de trabalho (<strong>Artigo Científico, TCC, Dissertação, Tese, Projeto de Pesquisa ou Relatório</strong>), instituição, curso, orientador e prazo.</li>
+    <li>Registre o problema de pesquisa, pergunta, objetivo geral, justificativa e metodologia.</li>
+    <li>Ao salvar, o sistema cria automaticamente a estrutura do <strong>Documento Mestre</strong> com as 7 seções acadêmicas padrão (configuráveis).</li>
+  </ol>
+
+  <h2><span class="step-num">Passo 4</span> Biblioteca Acadêmica (Upload de PDFs e DOCX)</h2>
+  <ol>
+    <li>Dentro do seu projeto, acesse a aba <strong>Biblioteca</strong>.</li>
+    <li>Selecione um arquivo <strong>PDF ou DOCX</strong> (até 50 MB), informe uma categoria opcional (ex.: <em>Marco Teórico</em>) e clique em <strong>Enviar</strong>.</li>
+    <li>O Scriptorium extrai o texto automaticamente <strong>preservando a numeração de cada página</strong>, detecta arquivos duplicados e indexa o conteúdo para consulta contextualizada pela IA.</li>
+  </ol>
+
+  <h2><span class="step-num">Passo 5</span> Fichamentos Inteligentes</h2>
+  <ol>
+    <li>Acesse a aba <strong>Fichamentos</strong> do projeto.</li>
+    <li>Para fichamento manual, preencha os campos estruturados (objetivo, problema, metodologia, resultados, limitações, citações diretas e indiretas com página) e salve.</li>
+    <li>Para <strong>fichamento assistido por IA</strong>: selecione o PDF enviado no campo <strong>Documento da biblioteca</strong>, role até o final do formulário e clique no botão de gerar rascunho com apoio da IA.</li>
+    <li>A IA gera um <strong>Rascunho</strong> com objetivo e citações diretas acompanhadas da <strong>página exata</strong> (ex.: <code>p. 2</code>, <code>p. 4</code>). Revise os dados e clique em <strong>Aprovar</strong>.</li>
+  </ol>
+
+  <h2><span class="step-num">Passo 6</span> Documento Mestre e Histórico de Versões</h2>
+  <ol>
+    <li>Acesse a aba <strong>Documento Mestre</strong>.</li>
+    <li>No painel esquerdo, navegue entre as seções (Introdução, Referencial Teórico, Método, Análise de Resultados, Discussão, Conclusão e Referências) e consulte as <strong>orientações estruturais</strong> de cada seção.</li>
+    <li>Escreva no editor rico central (títulos, listas, tabelas, citações e <strong>salvamento automático</strong>).</li>
+    <li>Use o <strong>Histórico de Versões</strong> para comparar alterações (<em>diff</em>) e restaurar versões anteriores sempre que precisar.</li>
+  </ol>
+
+  <h2><span class="step-num">Passo 7</span> Assistente de IA (7 Modos Especializados)</h2>
+  <p>Na aba <strong>Assistente IA</strong>, selecione o modo ideal para a etapa da sua pesquisa:</p>
+  <div class="modes-grid">
+    <div class="mode-card"><strong>1. Orientador de Pesquisa</strong>Ajuda a refinar problema, pergunta, objetivos, justificativa e delimitação.</div>
+    <div class="mode-card"><strong>2. Revisor Acadêmico</strong>Analisa clareza, coesão, coerência, argumentação e linguagem científica.</div>
+    <div class="mode-card"><strong>3. Analista de Literatura</strong>Compara autores, convergências, divergências e lacunas com base nos seus PDFs.</div>
+    <div class="mode-card"><strong>4. Assistente Metodológico</strong>Organiza suas decisões metodológicas sem inventar procedimentos.</div>
+    <div class="mode-card"><strong>5. Assistente de Fichamentos</strong>Auxilia na extração e síntese de informações de artigos enviados.</div>
+    <div class="mode-card"><strong>6. Assistente de Referências</strong>Apoia na organização de citações e referências conforme a norma escolhida.</div>
+    <div class="mode-card" style="grid-column: span 2;"><strong>7. Revisor de Estrutura</strong>Verifica se cada seção do manuscrito está cumprindo sua função acadêmica.</div>
+  </div>
+  <p>Todas as respostas diferenciam <strong>fontes recuperadas, interpretações e sugestões</strong>. Você decide se <strong>aprova</strong> ou <strong>rejeita</strong> cada resposta, mantendo o registro completo de transparência.</p>
+
+  <h2><span class="step-num">Passo 8</span> Referências Bibliográficas e Exportação Final</h2>
+  <ul>
+    <li><strong>Referências:</strong> Cadastre manualmente ou importe metadados (Crossref / OpenAlex), valide cada obra e visualize nos estilos <strong>ABNT, APA, IEEE ou Vancouver</strong> (com exportação em <code>BibTeX</code> e alerta de referências não citadas ou não validadas).</li>
+    <li><strong>Exportação:</strong> Na aba <strong>Exportação</strong>, gere o documento final em <strong>DOCX (Word)</strong> ou <strong>PDF</strong> contendo capa, folha de rosto, sumário, seções hierárquicas, referências e, opcionalmente, o <strong>Apêndice de Transparência do Uso de IA</strong>.</li>
+  </ul>
+
+  <div class="footer">
+    Scriptorium — Plataforma Inteligente de Produção Acadêmica • Guia do Usuário • Hospedado em Microsoft Azure (São Paulo)
+  </div>
+
+</body>
+</html>
